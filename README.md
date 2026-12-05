@@ -11,8 +11,12 @@ Link the `skills` directory to your AI tool's skill location:
 ln -s "$(pwd)/skills" ~/.claude/skills
 ```
 
-**Codex:**
+**Shared skills directory (Codex and [OpenCode](https://opencode.ai/docs/skills))**
+
+`mine` groups this collection under `~/.agents/skills`.
+
 ```bash
+mkdir -p ~/.agents/skills
 ln -s "$(pwd)/skills" ~/.agents/skills/mine
 ```
 
@@ -32,6 +36,16 @@ ln -s "$(pwd)/skills" ~/.agents/skills/mine
 | [tiger-docs](skills/tiger-docs/) | Write target behavior to docs/ and scoped specifications to dev-docs/, then offer task decomposition; explicit invocation only |
 | [tiger-implement](skills/tiger-implement/) | Execute code and documentation tasks after approval of a complete file-change proposal, recording verified results and blockers; explicit invocation only |
 | [tiger-tasks](skills/tiger-tasks/) | Turn a specification into approved code and documentation tasks with verification dependencies, preserving task IDs and progress, then offer implementation; explicit invocation only |
+
+## External Skill Collections
+
+| Repository | When to use it |
+|------------|----------------|
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Clarify requirements, diagnose bugs, practice test-driven development, and review code changes. |
+| [openai/skills](https://github.com/openai/skills) | Browse the Codex skills catalog or find tools for creating and installing skills. |
+| [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Look up modern web platform guidance and build Chrome extensions. |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | Review React and Next.js performance and check interfaces against web design guidelines. |
+| [anthropics/skills](https://github.com/anthropics/skills) | Find examples for building MCP servers, testing web apps, and writing skills. |
 
 ## Contributor Notes
 
