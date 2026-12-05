@@ -10,6 +10,12 @@ Translate a change specification produced by tiger-docs into code and documentat
 
 Documentation-only scope: create or update only `dev-docs/<number>-<kebab-case-description>/tasks.md` beside the selected `spec.md` in the target project. Read project rules, documentation, and code as needed. Do not modify the specification, project rules, product code, tests, configuration, or other files. Do not execute implementation tasks, mark tasks complete, or start implementation during decomposition.
 
+## Execution mode
+
+Use step-by-step confirmation by default, including on standalone invocation. When the calling Tiger skill explicitly passes the automatic mode selected in tiger-docs, that selection authorizes this stage for the supplied work item. In automatic mode, the confirmation, approval and wait instructions throughout this document are replaced by direct execution. Prepare and verify the same complete proposal, including any in-scope revisions. Record unresolved decisions, missing inputs or failed checks as blockers and continue known independent work without prompting. Return blockers and skipped work to the calling workflow.
+
+In automatic mode, after verifying tasks.md, read the full [Tiger Implement instructions](../tiger-implement/SKILL.md) and pass automatic mode and the exact verified tasks.md path. If every criterion already holds, return the evidence directly to the queue.
+
 ## Questioning and approval
 
 - Ask one question requiring one decision at a time, provide a recommended answer, and wait for the response before continuing.

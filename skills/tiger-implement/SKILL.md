@@ -10,6 +10,12 @@ Implement the remaining code and documentation work in a selected `dev-docs/<num
 
 Implementation scope comes from the selected task document and its specification. Maintain only progress and verification records in `tasks.md`; do not redefine tasks or requirements. Do not automatically invoke tiger-docs or tiger-tasks. Implementation approval does not itself authorize commits, pushes, or deployment.
 
+## Execution mode
+
+Use step-by-step confirmation by default, including on standalone invocation. When the calling Tiger skill explicitly passes the automatic mode selected in tiger-docs, that selection authorizes this stage for the supplied work item. In automatic mode, the confirmation, approval and wait instructions throughout this document are replaced by direct execution. Prepare and verify the same complete proposal, including any in-scope revisions. Record unresolved decisions, missing inputs or failed checks as blockers and continue known independent work without prompting. Return blockers and skipped work to the calling workflow.
+
+In automatic mode, execute the complete file-change proposal directly, verify each task and return the results to the queue. Keep the existing limits on commits, pushes and deployment.
+
 ## Questioning and approval
 
 - Discover repository facts through inspection instead of asking the user.
