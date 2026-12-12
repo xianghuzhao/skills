@@ -6,20 +6,18 @@ disable-model-invocation: true
 
 # Tiger Docs
 
-Throughout this skill, write only to `docs/` and this run's `spec.md`. When migrating an existing documentation index from the root `AGENTS.md`, edit only the corresponding index content there. Treat all other files, including product code, tests, configuration and `tasks.md`, as read-only.
+Read the [documentation layout](../_shared/tiger-docs-layout.md) and [Tiger workflow](../_shared/tiger-workflow.md) first. Write only to `docs/` and this run's `spec.md`, except for the root index migration below. Record even trivial implementation gaps in the spec. Leave code and tasks untouched.
 
-Record implementation gaps and observable acceptance criteria in the relevant `spec.md`, even when the fix is obvious or takes only one line. Leave implementation for a later stage.
+## Confirm the change
 
-Read the [Tiger documentation layout](../_shared/tiger-docs-layout.md) before locating or updating project documents.
+1. Inspect current behavior and any explicitly continued work item. Invoke `grilling` with findings and settled requirements to resolve target behavior, delivery scope and acceptance criteria.
+2. After the user confirms the conclusions, ask them to choose automatic execution, step-by-step confirmation or documentation only. Wait before writing.
+3. In Plan mode, prepare the behavior, data rules and acceptance sections as ready-to-save spec text, including known gaps and authoritative references. End the plan with the chosen mode and execution instructions outside that text. On execution, update docs, save and verify the spec, then follow the selected mode below.
 
-## Workflow
+## Write and verify
 
-1. Read applicable project instructions, existing docs, related code and any explicitly continued work item. Establish current behavior through inspection. Treat explicit requirements as settled.
-2. Invoke the `grilling` skill with the project findings and explicit requirements to resolve target behavior, delivery scope and acceptance criteria.
-3. After the user confirms the interview conclusions and before writing any files, ask them to choose automatic execution, step-by-step confirmation, or documentation only. Wait for their choice.
-4. In all three modes, update the relevant topic sections in the project's documentation language. Replace superseded rules, maintain terminology and repair affected references. Update the documentation index according to the shared layout. Migrate an existing root AGENTS.md file-by-file index there. Keep a general description and index link in the root instructions, preserving unrelated guidance.
-5. Write one concise `dev-docs/<number>-<kebab-case-description>/spec.md` covering every requirement in this run. Give unrelated or independently deliverable goals separate sections within that file. Record the goal, scope, actual gaps and observable acceptance criteria with relative links to the authoritative sections. Continue an existing spec only when explicitly identified; otherwise allocate the next global number after the highest existing directory, starting at 0001 and using at least four digits. Recheck paths before writing. Preserve sibling files.
-6. Verify requirement coverage, the index and affected links. Report saved paths and remaining gaps. Continue according to the selected mode.
-   - **Automatic execution**. Immediately read the full [Tiger Tasks instructions](../tiger-tasks/SKILL.md) and pass the exact spec path and automatic mode. Carry that mode through task decomposition, implementation and verification without pausing for review. Record evidence for already-satisfied requirements. On a blocker, continue known independent work and report verification evidence, skipped work and outstanding decisions. Report any unreadable downstream instructions with their path.
-   - **Step-by-step confirmation**. Ask whether to proceed with task decomposition. On confirmation, follow the full Tiger Tasks instructions with the exact spec path and retain the downstream approval steps. If the instructions are unreadable, report their path and stop.
-   - **Documentation only**. Finish after reporting the documentation results.
+- Update authoritative topics in the project's documentation language. Replace superseded rules, align terminology, repair references and update the index. Migrate any root `AGENTS.md` file-by-file documentation index to `docs/README.md`, leaving a general description and index link in its place. Preserve unrelated guidance.
+- Write one `dev-docs/<number>-<kebab-case-description>/spec.md` for all requirements, separating independently deliverable goals into sections. Continue only an explicitly identified spec. Otherwise use the highest global directory number plus one, starting at 0001 with at least four digits. Recheck paths before writing and preserve siblings.
+- Include goals, scope, actual gaps, observable acceptance criteria and relative links to authoritative sections. When a confirmed plan exists, copy its spec text verbatim from the plan, adapting only headings, paths and links. Exclude session logistics.
+- Reopen the spec and compare with the confirmed plan or conclusions. Restore any missing examples, fields, ordering, boundaries, invariants and verification setup. Keep each scenario's trigger, action and observable outcome independently identifiable, including distinct outcomes for one requirement.
+- Verify coverage, index and affected links. Report saved paths and remaining gaps. Stop for documentation only. Otherwise follow the shared handoff to [Tiger Tasks](../tiger-tasks/SKILL.md) with the spec.
