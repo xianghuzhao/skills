@@ -25,7 +25,6 @@ ln -s "$(pwd)/skills" ~/.agents/skills/mine
 | Skill | Description |
 |-------|-------------|
 | [cargo-toml-file](skills/cargo-toml-file/) | Safely add, remove, or edit Cargo.toml dependencies |
-| [code-simplification](skills/code-simplification/) | Simplify working code without changing behavior |
 | [frontend-design](skills/frontend-design/) | Build and style distinctive, production-grade web interfaces |
 | [frontend-project](skills/frontend-project/) | Choose frontend tooling and build, refactor, test, and review web applications using personal stack defaults |
 | [python-command](skills/python-command/) | Run Python scripts and manage packages with uv |
